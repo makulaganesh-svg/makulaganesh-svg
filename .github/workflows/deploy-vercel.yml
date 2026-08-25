@@ -33,9 +33,9 @@ jobs:
         id: deploy
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
-          URL=$(vercel deploy --prod --yes --token="$VERCEL_TOKEN" -e ANTHROPIC_API_KEY="$ANTHROPIC_API_KEY")
+          URL=$(vercel deploy --prod --yes --token="$VERCEL_TOKEN" -e OPENAI_API_KEY="$OPENAI_API_KEY")
           echo "url=$URL" >> "$GITHUB_OUTPUT"
           echo "Deployed to: $URL"
 
@@ -55,5 +55,5 @@ jobs:
           echo "--- API validation: empty message should be rejected (expect 400) ---"
           curl -sS -X POST "$URL/api/chat" -H 'Content-Type: application/json' -d '{"message":""}' -w "\nHTTP %{http_code}\n"
 
-          echo "--- API + live Anthropic call (expect 200 with a real reply) ---"
+          echo "--- API + live OpenAI call (expect 200 with a real reply) ---"
           curl -sS -X POST "$URL/api/chat" -H 'Content-Type: application/json' -d '{"message":"Reply with only the single word OK."}' -w "\nHTTP %{http_code}\n"
