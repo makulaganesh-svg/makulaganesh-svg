@@ -14,6 +14,42 @@
 
 ---
 
+## Pro Advocate — Voice Bot
+
+A small browser voice bot in this repo: it listens to your question through the microphone and answers out loud like a confident professional advocate — a clear recommendation, a couple of concrete reasons, the strongest counterpoint addressed, and one actionable next step.
+
+**Stack:** Node.js + Express backend calling the OpenAI API (`gpt-4o-mini`), plain HTML/CSS/JS frontend using the browser's Web Speech API for mic input and spoken output (falls back to a text box if the browser has no speech recognition).
+
+### Run it locally
+
+```bash
+npm install
+cp .env.example .env   # add your OPENAI_API_KEY
+npm start
+```
+
+Then open `http://localhost:3000` in Chrome or Edge (best Web Speech API support), tap the mic, and ask a question.
+
+### Files
+
+| File | Purpose |
+|------|---------|
+| `server.js` | Express server for local/traditional hosting; `/api/chat` calls `lib/chat.js` |
+| `api/chat.js` | Vercel serverless function version of the same `/api/chat` endpoint |
+| `lib/chat.js` | Shared OpenAI API logic (system prompt, history sanitization, request) used by both `server.js` and `api/chat.js` |
+| `public/index.html` | Voice bot UI |
+| `public/app.js` | Mic capture (SpeechRecognition), text-to-speech playback (SpeechSynthesis), chat history |
+| `public/style.css` | Styling |
+| `vercel.json` | Routes `/api/chat` to the serverless function and everything else to the static `public/` files |
+
+### Deploying to Vercel
+
+The `.github/workflows/deploy-vercel.yml` workflow deploys automatically on push, given two GitHub Actions repo secrets: `VERCEL_TOKEN` and `OPENAI_API_KEY` (kept server-side only — never exposed to the browser).
+
+Or manually: go to [vercel.com/new](https://vercel.com/new), sign in, import this repository, add an environment variable `OPENAI_API_KEY` = your OpenAI API key, and deploy. Vercel serves `public/` as static files and runs `api/chat.js` as a serverless function at `/api/chat`; no other configuration is needed.
+
+---
+
 ## Claude AI Skills Available on GitHub
 
 > Powered by [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) - 337 Claude Code skills & agent skills & plugins

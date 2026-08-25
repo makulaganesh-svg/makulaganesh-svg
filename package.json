@@ -1,0 +1,19 @@
+{
+  "name": "pro-advocate-voice-bot",
+  "version": "1.0.0",
+  "description": "A browser voice bot that answers questions like a confident professional advocate, powered by the OpenAI API.",
+  "type": "module",
+  "main": "server.js",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "openai": "^7.5.0"
+  }
+}
