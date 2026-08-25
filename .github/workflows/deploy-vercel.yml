@@ -1,0 +1,59 @@
+name: Deploy to Vercel
+
+on:
+  push:
+    branches:
+      - claude/voice-bot-pro-advocate-eqot6q
+      - main
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Vercel CLI
+        run: npm install --global vercel@latest
+
+      - name: Link Vercel project (creates it on first run)
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: vercel link --yes --project pro-advocate-voice-bot --token="$VERCEL_TOKEN"
+
+      - name: Deploy to production
+        id: deploy
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          URL=$(vercel deploy --prod --yes --token="$VERCEL_TOKEN" -e ANTHROPIC_API_KEY="$ANTHROPIC_API_KEY")
+          echo "url=$URL" >> "$GITHUB_OUTPUT"
+          echo "Deployed to: $URL"
+
+      - name: Verify live deployment
+        run: |
+          URL="${{ steps.deploy.outputs.url }}"
+          echo "Testing: $URL"
+          sleep 5
+
+          echo "--- Homepage ---"
+          curl -sS -o /tmp/home.html -w "HTTP %{http_code}\n" "$URL/"
+          grep -o '<title>[^<]*</title>' /tmp/home.html || echo "(no title found)"
+
+          echo "--- Static asset (app.js) ---"
+          curl -sS -o /dev/null -w "HTTP %{http_code}\n" "$URL/app.js"
+
+          echo "--- API validation: empty message should be rejected (expect 400) ---"
+          curl -sS -X POST "$URL/api/chat" -H 'Content-Type: application/json' -d '{"message":""}' -w "\nHTTP %{http_code}\n"
+
+          echo "--- API + live Anthropic call (expect 200 with a real reply) ---"
+          curl -sS -X POST "$URL/api/chat" -H 'Content-Type: application/json' -d '{"message":"Reply with only the single word OK."}' -w "\nHTTP %{http_code}\n"
