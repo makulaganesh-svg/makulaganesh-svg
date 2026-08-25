@@ -14,6 +14,33 @@
 
 ---
 
+## Pro Advocate — Voice Bot
+
+A small browser voice bot in this repo: it listens to your question through the microphone and answers out loud like a confident professional advocate — a clear recommendation, a couple of concrete reasons, the strongest counterpoint addressed, and one actionable next step.
+
+**Stack:** Node.js + Express backend calling the Claude API (`claude-opus-5`), plain HTML/CSS/JS frontend using the browser's Web Speech API for mic input and spoken output (falls back to a text box if the browser has no speech recognition).
+
+### Run it locally
+
+```bash
+npm install
+cp .env.example .env   # add your ANTHROPIC_API_KEY
+npm start
+```
+
+Then open `http://localhost:3000` in Chrome or Edge (best Web Speech API support), tap the mic, and ask a question.
+
+### Files
+
+| File | Purpose |
+|------|---------|
+| `server.js` | Express server; `/api/chat` sends the conversation to Claude with the Pro Advocate system prompt |
+| `public/index.html` | Voice bot UI |
+| `public/app.js` | Mic capture (SpeechRecognition), text-to-speech playback (SpeechSynthesis), chat history |
+| `public/style.css` | Styling |
+
+---
+
 ## Claude AI Skills Available on GitHub
 
 > Powered by [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) - 337 Claude Code skills & agent skills & plugins

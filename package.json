@@ -1,0 +1,16 @@
+{
+  "name": "pro-advocate-voice-bot",
+  "version": "1.0.0",
+  "description": "A browser voice bot that answers questions like a confident professional advocate, powered by the Claude API.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.120.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2"
+  }
+}

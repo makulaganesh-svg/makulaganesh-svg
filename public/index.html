@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pro Advocate — Voice Bot</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Pro Advocate</h1>
+        <p class="subtitle">Ask it anything — it answers like a confident professional advocate.</p>
+      </header>
+
+      <section class="mic-panel">
+        <button id="mic-btn" aria-label="Start listening">
+          <span id="mic-icon">🎙️</span>
+        </button>
+        <p id="status">Tap the mic and ask a question</p>
+      </section>
+
+      <section class="text-fallback">
+        <form id="text-form">
+          <input
+            id="text-input"
+            type="text"
+            placeholder="...or type your question here"
+            autocomplete="off"
+          />
+          <button type="submit">Ask</button>
+        </form>
+      </section>
+
+      <section id="transcript" aria-live="polite"></section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
