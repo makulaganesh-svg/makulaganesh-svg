@@ -4,6 +4,9 @@
   "description": "A browser voice bot that answers questions like a confident professional advocate, powered by the Claude API.",
   "type": "module",
   "main": "server.js",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "start": "node server.js"
   },

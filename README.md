@@ -34,10 +34,19 @@ Then open `http://localhost:3000` in Chrome or Edge (best Web Speech API support
 
 | File | Purpose |
 |------|---------|
-| `server.js` | Express server; `/api/chat` sends the conversation to Claude with the Pro Advocate system prompt |
+| `server.js` | Express server for local/traditional hosting; `/api/chat` calls `lib/chat.js` |
+| `api/chat.js` | Vercel serverless function version of the same `/api/chat` endpoint |
+| `lib/chat.js` | Shared Claude API logic (system prompt, history sanitization, request) used by both `server.js` and `api/chat.js` |
 | `public/index.html` | Voice bot UI |
 | `public/app.js` | Mic capture (SpeechRecognition), text-to-speech playback (SpeechSynthesis), chat history |
 | `public/style.css` | Styling |
+| `vercel.json` | Routes `/api/chat` to the serverless function and everything else to the static `public/` files |
+
+### Deploying to Vercel
+
+1. Go to [vercel.com/new](https://vercel.com/new), sign in, and import this GitHub repository.
+2. In the import screen, add an environment variable: `ANTHROPIC_API_KEY` = your Claude API key (kept server-side only — never exposed to the browser).
+3. Deploy. Vercel serves `public/` as static files and runs `api/chat.js` as a serverless function at `/api/chat`; no other configuration is needed.
 
 ---
 
