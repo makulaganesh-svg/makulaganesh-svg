@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --surface: #ffffff;
+  --surface-muted: #faf9f6;
+  --foreground: #14140f;
+  --muted: #5b5952;
+  --border: #e7e3d8;
+  --gold: #a9822f;
+  --gold-soft: #c9a24a;
+  --gold-tint: #f6efdd;
+  --emergency: #8a1f11;
+  --emergency-bg: #fdf1ee;
+  --success: #1f6f4a;
+  --success-bg: #eef7f1;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-tint: var(--gold-tint);
+  --color-emergency: var(--emergency);
+  --color-emergency-bg: var(--emergency-bg);
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), Arial, Helvetica, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 2px rgba(20, 20, 15, 0.04), 0 8px 24px -12px rgba(20, 20, 15, 0.12);
+}
+
+.gold-rule {
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--gold-soft) 45%, transparent 100%);
+}
+
+.btn-primary {
+  background: var(--foreground);
+  color: #ffffff;
+  border: 1px solid var(--foreground);
+}
+.btn-primary:hover {
+  background: #2a2a22;
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: #ffffff;
+  border: 1px solid var(--gold);
+}
+.btn-gold:hover {
+  background: #96721f;
+}
+
+.btn-secondary {
+  background: #ffffff;
+  color: var(--foreground);
+  border: 1px solid var(--border);
+}
+.btn-secondary:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+::selection {
+  background: var(--gold-tint);
+}
