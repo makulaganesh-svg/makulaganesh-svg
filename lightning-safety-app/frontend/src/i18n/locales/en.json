@@ -1,0 +1,134 @@
+{
+  "appName": "Meghdoot",
+  "tagline": "Lightning & Thunderstorm Safety",
+  "nav": {
+    "home": "Home",
+    "map": "Map",
+    "safety": "Safety",
+    "settings": "Alert Settings",
+    "farmer": "Farmer Mode",
+    "family": "Family Safety",
+    "emergency": "Emergency",
+    "admin": "Admin",
+    "assistant": "Ask Assistant",
+    "villageSearch": "Search Location"
+  },
+  "onboarding": {
+    "title": "Allow location to receive local safety alerts.",
+    "body": "We use your location to provide nearby weather and lightning safety alerts. You can change or delete this at any time in Settings.",
+    "allow": "Allow Location",
+    "locating": "Your current location has been identified.",
+    "deniedTitle": "Location permission denied",
+    "deniedBody": "We can't show local risk without your location. You can search for a village/district/city instead, or enable location later in your browser settings.",
+    "unavailableTitle": "Location unavailable",
+    "unavailableBody": "We couldn't get a location fix. Check your device's location/GPS settings and try again.",
+    "lowAccuracyTitle": "Low GPS accuracy",
+    "lowAccuracyBody": "Your location accuracy is low right now, so distance/risk shown may be less precise.",
+    "staleTitle": "Location may be out of date",
+    "staleBody": "We haven't gotten a fresh location fix in a while. Refresh to update."
+  },
+  "home": {
+    "currentRisk": "YOUR CURRENT RISK",
+    "whatIsHappening": "What is happening?",
+    "whatShouldIDo": "What should I do?",
+    "viewMap": "View Map",
+    "safety": "Safety",
+    "alertSettings": "Alert Settings",
+    "changeLocation": "Change Location",
+    "noWarning": "No current official lightning warning detected near your location.",
+    "distance": "Distance",
+    "direction": "Direction",
+    "warningType": "Warning Type"
+  },
+  "risk": {
+    "GREEN": "LOW RISK",
+    "YELLOW": "CAUTION",
+    "ORANGE": "HIGH RISK",
+    "RED": "CRITICAL"
+  },
+  "common": {
+    "source": "Official Source",
+    "issued": "Issued",
+    "updated": "Data Updated",
+    "validUntil": "Valid Until",
+    "lastUpdated": "Last Updated",
+    "demoDataNotice": "DEMO DATA - This deployment is not connected to a live official feed.",
+    "dataUnavailable": "LIVE OFFICIAL WEATHER DATA IS TEMPORARILY UNAVAILABLE.",
+    "staleNotice": "This data may be delayed. Please confirm with an official source if you need certainty.",
+    "loading": "Loading...",
+    "retry": "Retry",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "close": "Close"
+  },
+  "safetyCenter": {
+    "title": "What should I do now?",
+    "lightning": { "title": "During Lightning", "body": "Move indoors immediately. Avoid open fields, isolated trees, metal fences, and exposed high ground." },
+    "thunderstorm": { "title": "During Thunderstorm", "body": "Stay indoors. Unplug electrical appliances. Avoid using landline phones." },
+    "indoors": { "title": "Inside a Building", "body": "Stay away from windows, doors, and plumbing. Avoid corded electronics." },
+    "outdoors": { "title": "Outside", "body": "Crouch low with feet together if caught in the open. Do not lie flat. Move to shelter as soon as possible." },
+    "vehicle": { "title": "In a Vehicle", "body": "Stay inside with windows closed. A hard-topped vehicle is relatively safe - avoid touching metal parts." },
+    "farm": { "title": "On a Farm", "body": "Move away from tall isolated trees, tractors, and metal equipment. Seek a solid shelter." },
+    "water": { "title": "Near Water", "body": "Get out of and away from lakes, rivers, ponds, and pools immediately." },
+    "travel": { "title": "During Travel", "body": "Delay travel if a warning is active for your route. Keep checking official updates." },
+    "children": { "title": "For Children", "body": "Bring children indoors early. Explain calmly why outdoor play should pause." },
+    "elderly": { "title": "For Elderly People", "body": "Assist with moving indoors promptly; ensure mobility aids and any medical devices are accessible." }
+  },
+  "assistant": {
+    "title": "AI Safety Assistant",
+    "placeholder": "e.g. Is it safe to go outside?",
+    "ask": "Ask",
+    "disclaimer": "Answers are generated from the same official/demo data shown elsewhere in the app. It will say so if data is unavailable or stale rather than guessing."
+  },
+  "farmer": {
+    "title": "Farmer Mode",
+    "lightningRisk": "LIGHTNING RISK",
+    "rain": "RAIN",
+    "thunderstorm": "THUNDERSTORM",
+    "wind": "WIND",
+    "validUntil": "WARNING VALID UNTIL"
+  },
+  "family": {
+    "title": "Family Safety",
+    "addMember": "Add Family Member",
+    "consentNotice": "Family members must explicitly accept before their location or alerts are shared with you.",
+    "pending": "Pending",
+    "accepted": "Accepted",
+    "declined": "Declined"
+  },
+  "emergency": {
+    "title": "Emergency",
+    "disclaimer": "Meghdoot is a safety information app, not an emergency-response service.",
+    "callHelpline": "National Emergency Number: 112",
+    "disasterHelpline": "NDMA Disaster Helpline: 1078"
+  },
+  "settings": {
+    "title": "Alert Settings",
+    "language": "Language",
+    "units": "Units",
+    "alertsEnabled": "Enable Alerts",
+    "nonCritical": "Non-critical alerts (YELLOW/ORANGE)",
+    "criticalNotice": "Critical (RED) warnings always alert and cannot be muted.",
+    "distancePreference": "Alert Distance",
+    "nearby": "Nearby",
+    "moderate": "Moderate distance",
+    "far": "Far warning",
+    "sound": "Sound",
+    "vibration": "Vibration",
+    "deleteLocation": "Delete my location data",
+    "deleteAccount": "Delete my account"
+  },
+  "admin": {
+    "title": "Admin Dashboard",
+    "apiHealth": "API Health",
+    "dataFreshness": "Data Freshness",
+    "activeAlerts": "Alerts (24h)",
+    "auditLog": "Audit Log",
+    "testMode": "Notification Test Mode",
+    "testModeNotice": "Every simulated alert is clearly marked TEST ALERT and never mixed with production alerts."
+  },
+  "backgroundMonitoring": {
+    "notice": "Background monitoring works only while your browser/OS permits it and this app has permission. Continuous protection is not guaranteed when the app is closed."
+  }
+}

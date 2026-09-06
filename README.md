@@ -4,6 +4,14 @@
 
 ---
 
+## Featured Project
+
+**[Meghdoot — Lightning & Thunderstorm Safety](./lightning-safety-app)** — an original,
+India-focused lightning/thunderstorm safety web & PWA app (Node.js/Express + React/TS),
+with a pluggable official-data-provider layer, geospatial risk engine, multilingual UI
+(11 languages), safety center, farmer mode, family safety, admin dashboard, and full
+setup docs in its own README.
+
 ## About Me
 
 - **Owner & Founder** of **Kail Technology**

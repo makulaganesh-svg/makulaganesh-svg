@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --surface-2: #eef1f6;
+  --text: #0b1220;
+  --text-muted: #4b5563;
+  --border: #e2e8f0;
+  --navy: #0b1f3a;
+  --navy-light: #16305a;
+  --accent: #1d4ed8;
+
+  --green: #15803d;
+  --green-bg: #ecfdf3;
+  --yellow: #a16207;
+  --yellow-bg: #fffbea;
+  --orange: #c2410c;
+  --orange-bg: #fff4ec;
+  --red: #b91c1c;
+  --red-bg: #fef2f2;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1220;
+    --surface: #101a2e;
+    --surface-2: #16213a;
+    --text: #eef2f7;
+    --text-muted: #a3aebd;
+    --border: #223049;
+    --navy: #0b1f3a;
+    --navy-light: #16305a;
+    --accent: #5b8def;
+
+    --green: #34d399;
+    --green-bg: #0c2a20;
+    --yellow: #facc15;
+    --yellow-bg: #2b230a;
+    --orange: #fb923c;
+    --orange-bg: #2c1a0c;
+    --red: #f87171;
+    --red-bg: #2c1113;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
